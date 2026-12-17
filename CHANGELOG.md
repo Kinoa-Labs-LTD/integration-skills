@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-17
+
 ### Added
 - `kinoa-inapp-template-to-prefab`: a Unity menu item **per template**. Every `generate` writes a tool-owned `Editor/Templates/KinoaInApp<Pascal>BuildMenu.cs` adding `Tools/Kinoa/In-Apps/Build Prefab/<name> (<key>)`, which builds just that plan through the new `KinoaInAppPrefabBuilder.BuildPlanMenu`; `generate` reports it as `menu_item` (plus `menu_item_all`). The existing build-everything item is renamed **Build All Prefabs From Plans** (behaviour unchanged). Plan JSON, views and shared files are unchanged.
 - `kinoa-inapp-template-from-image` path B (`remap`): on a milestone record, tip-image visuals with no template slot (`bar_image`, `score_icon_image`, `prize_image`) become client-rendered **milestone feature regions** (`feature: "milestone"`, with `grand_prize_area`) instead of "unslotted" mismatches. The confirmation page tags them and labels the overlay `milestone: <role>`, and they reach the layout artifact's `client_rendered` (additive, schema stays `1.1`) for the prefab skill to place the milestone UI from. Standard and mission records are unchanged.
@@ -39,6 +41,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 - Milestone CTA menus (`features.milestone.mainActionTypes` / `milestonesActionTypes`) accept **nine** click actions — `custom` left the vocabulary (dashboard contract change; live-verified: create with it → 422 enumerating the nine). The builder derives milestone menus against the 9-action list, the confirmation page offers nine chips there (mission menus keep all ten), and legacy records carrying `custom` are stripped on remap/export instead of failing.
 - The SDK sync planner's `listing_truncated` fail-closed exit is now a backstop: with auto-paginating helpers, a `totalCount`/`elements` gap signals a stale or hand-assembled listing file, and the guidance is to re-run the fetch, not to raise `--rows`. The planner additionally honors the helper's own flags — a listing carrying `truncated: true` / `count_mismatch: true` exits 2 with `listing_unreliable`.
 - Workflow SKILL.md truncation guards rewritten accordingly (player-fields, events, feature-settings, resource-templates syncs + SDK dashboard sync troubleshooting).
+
 ## [1.0.0] — 2026-07-31
 
 First pinned version. Everything below previously shipped unversioned (every `main` commit was a release).
