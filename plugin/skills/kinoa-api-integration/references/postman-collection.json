@@ -140,6 +140,306 @@
       "name": "InApp",
       "item": [
         {
+          "name": "Mission",
+          "item": [
+            {
+              "name": "Get mission progress",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "game",
+                    "value": "{{game}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://gate.kinoa.io/inappmessages/api/in-app-messages/missions/progress?player_id=Illcko&id=IN_APP_UUID",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "inappmessages",
+                    "api",
+                    "in-app-messages",
+                    "missions",
+                    "progress"
+                  ],
+                  "query": [
+                    {
+                      "description": "Player id",
+                      "key": "player_id",
+                      "value": "Illcko"
+                    },
+                    {
+                      "description": "In-app (inbox message) UUID",
+                      "key": "id",
+                      "value": "IN_APP_UUID"
+                    }
+                  ]
+                },
+                "description": "Returns the current mission state of a player for a mission in-app.\n\n`id` is the in-app UUID from the player inbox (the same UUID as in `Get InBox`).\n\nResponse is a map `{ \"<in_app_uuid>\": { mission_state } }` with the sets/missions statuses (`ACTIVE`, `REACHED`, `COLLECTED`), scores and custom fields. Returns an empty object `{}` when the in-app has no mission feature; 404 when the in-app is not in the player inbox."
+              },
+              "response": []
+            },
+            {
+              "name": "Reach missions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "game",
+                    "value": "{{game}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://gate.kinoa.io/inappmessages/api/in-app-messages/missions/progress/reach?player_id=Illcko&id=IN_APP_UUID&set_number=1&row_numbers=2,3",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "inappmessages",
+                    "api",
+                    "in-app-messages",
+                    "missions",
+                    "progress",
+                    "reach"
+                  ],
+                  "query": [
+                    {
+                      "description": "Player id",
+                      "key": "player_id",
+                      "value": "Illcko"
+                    },
+                    {
+                      "description": "In-app (inbox message) UUID",
+                      "key": "id",
+                      "value": "IN_APP_UUID"
+                    },
+                    {
+                      "description": "Mission set number",
+                      "key": "set_number",
+                      "value": "1"
+                    },
+                    {
+                      "description": "Comma-separated mission row numbers",
+                      "key": "row_numbers",
+                      "value": "2,3"
+                    }
+                  ]
+                },
+                "description": "Force-reaches active missions of a player (debug/QA helper) — moves the listed missions from `ACTIVE` to `REACHED` without sending real game events, applies progress-bar score and sub-mission promotion the same way a normal event would.\n\n- `set_number` — mission set number the rows belong to.\n- `row_numbers` — comma-separated Excel row numbers of the missions to reach (header row = 1, data rows start from 2).\n\nReturns the updated inbox message of the in-app."
+              },
+              "response": []
+            },
+            {
+              "name": "Collect missions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "game",
+                    "value": "{{game}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://gate.kinoa.io/inappmessages/api/in-app-messages/missions/progress/collect?player_id=Illcko&id=IN_APP_UUID&set_number=1&row_numbers=2,3",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "inappmessages",
+                    "api",
+                    "in-app-messages",
+                    "missions",
+                    "progress",
+                    "collect"
+                  ],
+                  "query": [
+                    {
+                      "description": "Player id",
+                      "key": "player_id",
+                      "value": "Illcko"
+                    },
+                    {
+                      "description": "In-app (inbox message) UUID",
+                      "key": "id",
+                      "value": "IN_APP_UUID"
+                    },
+                    {
+                      "description": "Mission set number",
+                      "key": "set_number",
+                      "value": "1"
+                    },
+                    {
+                      "description": "Comma-separated mission row numbers",
+                      "key": "row_numbers",
+                      "value": "2,3"
+                    }
+                  ]
+                },
+                "description": "Collects missions that are already in `REACHED` status — flips them to `COLLECTED`.\n\n- `set_number` — mission set number the rows belong to.\n- `row_numbers` — comma-separated Excel row numbers of the missions to collect (header row = 1, data rows start from 2).\n\nReturns a brief list of the collected missions (row number, set number, status, rewards). Missions that are not in `REACHED` are skipped."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete mission progress",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "value": "{{game}}",
+                    "key": "game"
+                  }
+                ],
+                "url": {
+                  "raw": "https://gate.kinoa.io/inappmessages/api/in-app-messages/missions/progress?player_id=Illcko&id=IN_APP_UUID&set_number=1&row_numbers=2,3",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "inappmessages",
+                    "api",
+                    "in-app-messages",
+                    "missions",
+                    "progress"
+                  ],
+                  "query": [
+                    {
+                      "key": "player_id",
+                      "description": "Player id",
+                      "value": "Illcko"
+                    },
+                    {
+                      "key": "id",
+                      "description": "In-app (inbox message) UUID",
+                      "value": "IN_APP_UUID"
+                    },
+                    {
+                      "key": "set_number",
+                      "description": "Mission set number",
+                      "value": "1"
+                    },
+                    {
+                      "key": "row_numbers",
+                      "description": "Comma-separated mission row numbers",
+                      "value": "2,3"
+                    }
+                  ]
+                },
+                "description": "Deletes progress of already collected/reached missions of a player (cleanup for QA — lets the same missions be progressed again).\n\n- `set_number` — mission set number the rows belong to.\n- `row_numbers` — comma-separated Excel row numbers of the missions to reset (header row = 1, data rows start from 2).\n\nReturns `200` with an empty body."
+              },
+              "response": []
+            },
+            {
+              "name": "Get progress bar progress",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "value": "{{game}}",
+                    "key": "game"
+                  }
+                ],
+                "url": {
+                  "raw": "https://gate.kinoa.io/inappmessages/api/in-app-messages/progress-bar/progress?player_id=Illcko&id=IN_APP_UUID",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "inappmessages",
+                    "api",
+                    "in-app-messages",
+                    "progress-bar",
+                    "progress"
+                  ],
+                  "query": [
+                    {
+                      "description": "Player id",
+                      "value": "Illcko",
+                      "key": "player_id"
+                    },
+                    {
+                      "description": "In-app (inbox message) UUID",
+                      "value": "IN_APP_UUID",
+                      "key": "id"
+                    }
+                  ]
+                },
+                "description": "Returns the progress bar state of a player for a mission in-app (the progress bar is a feature of the mission in-app — score is accumulated by reached missions).\n\nResponse is a map `{ \"<in_app_uuid>\": { progress_bar_state } }` with the total score and the milestones list, where each milestone has a status: `CLOSED`, `REACHED` or `COLLECTED`.\n\nEmpty when the campaign's progress bar display mode is `DONT_SHOW_AT_ALL` or the player has no state yet."
+              },
+              "response": []
+            },
+            {
+              "name": "Collect progress bar milestones",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "value": "{{game}}",
+                    "key": "game"
+                  }
+                ],
+                "url": {
+                  "raw": "https://gate.kinoa.io/inappmessages/api/in-app-messages/progress-bar/progress/collect?player_id=Illcko&id=IN_APP_UUID&set_number=1&row_numbers=1,2",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "inappmessages",
+                    "api",
+                    "in-app-messages",
+                    "progress-bar",
+                    "progress",
+                    "collect"
+                  ],
+                  "query": [
+                    {
+                      "key": "player_id",
+                      "description": "Player id",
+                      "value": "Illcko"
+                    },
+                    {
+                      "key": "id",
+                      "description": "In-app (inbox message) UUID",
+                      "value": "IN_APP_UUID"
+                    },
+                    {
+                      "key": "set_number",
+                      "description": "Mission set number — optional for SHOW_FOR_ALL_SETS_COMBINED",
+                      "value": "1"
+                    },
+                    {
+                      "key": "row_numbers",
+                      "description": "Comma-separated milestone row numbers",
+                      "value": "1,2"
+                    }
+                  ]
+                },
+                "description": "Collects milestones that are already in `REACHED` status — flips them to `COLLECTED` (terminal status).\n\n- `set_number` — optional: required only for the `SHOW_PER_SET` display mode; for `SHOW_FOR_ALL_SETS_COMBINED` it can be omitted and the active set's progress bar state is used.\n- `row_numbers` — comma-separated milestone row numbers to collect.\n\nReturns a brief list of the collected milestones. Rewards themselves are granted client-side via the milestone action."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
           "name": "Get InBox",
           "request": {
             "method": "GET",
@@ -647,6 +947,649 @@
               ]
             },
             "description": "If feature configuration contains bundle key - that is a way to get bundle by its id."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Push",
+      "item": [
+        {
+          "name": "Add token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires."
+              },
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"DEVICE_ID\",\n  \"sdkVersion\": \"1.2.3\",\n  \"deviceToken\": \"token\",\n  \"languageCode\": \"uk\",\n  \"platform\": \"ANDROID\",\n  \"tokenGeneratedTs\": 1796900000000,\n  \"lastLoginTs\": 1796900000000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices"
+              ]
+            },
+            "description": "Registers or replaces a device token for the player.\n\ndeviceId — always send it. It is optional in the DTO, but the badge-counter endpoints are addressed by deviceId, so without it you cannot read or reset that device's badge counter.\n\nlanguageCode — a LANGUAGE code, not a country code. The value is lowercased and matched against the campaign's localization keys, so use \"uk\", \"de\", \"en\". Passing a country code like \"UA\" will not match any localization and the push falls back to the campaign default locale.\n\nplatform — parsed case-insensitively here: the enum names ANDROID / IOS / PROXIED / GENERAL / UNKNOWN work, plus the aliases \"Android\" and \"IPhonePlayer\". Note this is NOT the same behaviour as \"Register push click\", where platform is strictly case-sensitive.\n\nsdkVersion — optional, semver string (e.g. \"1.2.3\").\ndeviceToken — mandatory, must not be blank.\ntokenGeneratedTs / lastLoginTs — mandatory, epoch MILLISECONDS between 1000000000000 and 4102444800000. Seconds (e.g. 1796900000) or microseconds are refused with 422.\n\nResponse 200 — the player's devices.\nResponse 422 — validation failed, every failed field listed in order:\n{\"status\": \"error\", \"message\": \"device.tokenGeneratedTs: must be greater than or equal to 1000000000000\", \"code\": 422, \"extra\": {\"errorCode\": \"deviceValidationFailed\"}}\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Block player pushes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires."
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices/block",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices",
+                "block"
+              ]
+            },
+            "description": "Blocks ALL devices of this player from receiving mobile pushes. No request body, no query parameters.\n\nCheck the current state with \"Get push blocking status\"; revert with \"Unblock player pushes\".\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Get push blocking status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires."
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices/blocked",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices",
+                "blocked"
+              ]
+            },
+            "description": "READ-ONLY endpoint. It only reports the current state and returns {\"blocked\": true|false}.\n\nIt does NOT change anything — use the separate \"Block player pushes\" and \"Unblock player pushes\" requests to change the state.\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Unblock player pushes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires.",
+                "key": "game",
+                "value": "{{game}}"
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices/unblock",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices",
+                "unblock"
+              ]
+            },
+            "description": "Unblocks ALL devices of this player so they receive mobile pushes again. No request body, no query parameters.\n\nCheck the current state with \"Get push blocking status\".\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete token",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires.",
+                "value": "{{game}}",
+                "key": "game"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices?deviceToken=token",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices"
+              ],
+              "query": [
+                {
+                  "description": "Mandatory, must not be blank. The device token to remove.",
+                  "value": "token",
+                  "key": "deviceToken"
+                }
+              ]
+            },
+            "description": "Removes a device by its token. The token is passed as the deviceToken query parameter — this endpoint takes NO request body.\n\nResponse 422 when deviceToken is blank:\n{\"status\": \"error\", \"message\": \"deviceToken: must not be blank\", \"code\": 422, \"extra\": {\"errorCode\": \"deviceValidationFailed\"}}\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Register push click",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires."
+              },
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaignId\": \"CAMPAIGN_UUID\",\n  \"platform\": \"Android\",\n  \"iterationNumber\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/analytic/click",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "analytic",
+                "click"
+              ]
+            },
+            "description": "Call it when the player opens a push. campaignId and iterationNumber come from the push data (keys campaignId and iterationNumber).\n\nWARNING — platform here is CASE-SENSITIVE, unlike in \"Add token\".\n\nPushCampaignClickEventDto parses platform through its own @JsonSetter, which uses a strict lookup map with exactly three keys: \"General\", \"Android\", \"iOS\". Anything else falls through to UNKNOWN and silently corrupts your click analytics. In particular \"ANDROID\" (all caps) resolves to UNKNOWN, even though that same value is valid in \"Add token\".\n\nFields:\n\n- campaignId — mandatory, must not be blank.\n- platform — mandatory. Use exactly \"General\", \"Android\" or \"iOS\".\n- iterationNumber — optional, no validation.\n\nIf the push data also has inAppData, the push opens an In-App: after this call, fetch it with \"Get InApp from push\".\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Get badge counter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires."
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices/{{device_id}}/badge-counter",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices",
+                "{{device_id}}",
+                "badge-counter"
+              ]
+            },
+            "description": "Returns the badge counter of a single device: {\"counterValue\": N}. If no counter is stored, the service returns 0 rather than 404.\n\nAddressed by deviceId, NOT by device token — use the same deviceId you send in \"Add token\".\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Reset badge counter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires.",
+                "value": "{{game}}"
+              },
+              {
+                "value": "application/json",
+                "key": "Content-Type"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"counterValue\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/devices/{{device_id}}/badge-counter",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "devices",
+                "{{device_id}}",
+                "badge-counter"
+              ]
+            },
+            "description": "Sets the badge counter of a single device. counterValue is mandatory (@NotNull).\n\nNote: counterValue 0 does not store a zero — it DELETES the counter entry from storage. Any other value is stored as-is.\n\nAddressed by deviceId, NOT by device token.\n\nResponse 422 when counterValue is missing or null:\n{\"status\": \"error\", \"message\": \"badgeCounter.counterValue: must not be null\", \"code\": 422, \"extra\": {\"errorCode\": \"deviceValidationFailed\"}}\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Set player info",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires.",
+                "value": "{{game}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"Illia\",\n  \"level\": 42\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/info",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "info"
+              ]
+            },
+            "description": "This is the source of values for ${field} placeholders in push texts.\n\nBody is a free-form key/value map (Map<String, Object>) — there is no fixed DTO, so any keys are accepted. nickname and level below are just examples. Returns the resulting merged player info.\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Get player info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires."
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/info",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "info"
+              ]
+            },
+            "description": "Returns the stored player info map, or an empty object {} if nothing is stored for this player.\n\nThese are the values used for ${field} placeholders in push texts.\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete player info",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "game",
+                "description": "Game secret. The gateway translates it into the Game-Id header, which the service requires.",
+                "value": "{{game}}"
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{player_id}}/info",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{player_id}}",
+                "info"
+              ]
+            },
+            "description": "Removes all stored player info for this player. No request body and no query parameters.\n\nAfter this, ${field} placeholders in push texts have no values to resolve against.\n\nOptional HMAC headers supported by all player endpoints: Game-Auth and Game-Token. Add them manually as disabled headers if the game uses HMAC signing."
+          },
+          "response": []
+        },
+        {
+          "name": "Get InApp from push",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}"
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/gameapi/api/v3/in-app-messages/generate/push?player_id={{player_id}}&id=IN_APP_ID&launch_ts=LAUNCH_TS&hash=IN_APP_HASH&dto_version=2",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "gameapi",
+                "api",
+                "v3",
+                "in-app-messages",
+                "generate",
+                "push"
+              ],
+              "query": [
+                {
+                  "description": "Mandatory. The player who opened the push; must be the same player the push was sent to, the hash is signed for that player.",
+                  "key": "player_id",
+                  "value": "{{player_id}}"
+                },
+                {
+                  "description": "Mandatory. inAppId from the push's inAppData.",
+                  "key": "id",
+                  "value": "IN_APP_ID"
+                },
+                {
+                  "description": "Mandatory. launchTs from the push's inAppData, passed exactly as received.",
+                  "key": "launch_ts",
+                  "value": "LAUNCH_TS"
+                },
+                {
+                  "description": "Mandatory. inAppHash from the push's inAppData.",
+                  "key": "hash",
+                  "value": "IN_APP_HASH"
+                },
+                {
+                  "description": "Optional, default 1. Version of the returned in-app DTO; use the same version the game uses for the inbox.",
+                  "key": "dto_version",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Returns the In-App a push opens. Call it when the player taps a push whose click action is \"Trigger In-App\" or \"Internal link with In-App\".\n\nWhere the parameters come from: such a push carries, next to campaignId and iterationNumber, the data key inAppData — a JSON string:\n{\"inAppId\":\"<in-app uuid>\",\"launchTs\":1662477349000,\"inAppHash\":\"<sha256>\"}\nParse it and pass inAppId → id, launchTs → launch_ts, inAppHash → hash. Do not change or recompute any of them: the hash is SHA-256 of in-app id + player id + launch_ts + the In-App's push token and is checked by the server.\n\nTypical flow on push open:\n1. \"Register push click\" (campaignId, platform, iterationNumber from the push).\n2. If the push has inAppData — this request, then show the returned In-App.\n\nParameters can be sent as query parameters (as here) or as a JSON body with the same keys.\n\nResponse 200 — the generated In-App, the same shape as an inbox message. It is not added to the inbox.\n\nErrors — body {\"status\": \"error\", \"message\": \"...\", \"code\": <http code>, \"extra\": {\"error_code\": \"...\"}}:\n- 404 in_app_not_found — no such In-App, it is not active, or it is not configured to be triggered by push.\n- 422 id_undefined / launch_ts_undefined / hash_undefined — a parameter is missing.\n- 422 invalid_hash — id, player_id, launch_ts or hash do not match what the push carried (another player, an edited value, or the In-App's token changed).\n- 422 not_suitable — the player no longer passes the In-App's conditions (e.g. limits).\n- 422 \"Undefined player_id\" (no extra) — player_id is missing.\n- 403 — invalid game token.\n\nThe same call with /generate/email instead of /generate/push opens an In-App from an email link (signed with the email token; the two hashes are not interchangeable)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Email",
+      "item": [
+        {
+          "name": "Store user email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "value": "{{game}}",
+                "key": "game"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"user@example.com\",\n    \"fields\": {\n        \"first_name\": \"Alex\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{user_id}}/email",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{user_id}}",
+                "email"
+              ]
+            },
+            "description": "Stores the user's email address and the values of the game's extra fields keys. Call it whenever the game has an address: at login, when the user adds one, or when it changes.\nThe record is encrypted and lives 30 days from each save, so call it at least once per login to keep it alive.\nBody:\n- email (required): a valid address of at most 254 characters, stored exactly as sent.\n- fields (required, may be {}): keys must be among the game's extra fields keys configured in the dashboard; each value must be a string of at most 255 characters.\nSaving the same address keeps its restrictions; a new address starts with none.\nResponse 200: {\"status\": \"stored\", \"expiresInSeconds\": 2592000, \"restrictions\": {...}}. restrictions shows what blocks mail to the stored address: deliveryFailure, spamComplaint and globalUnsubscribe (reason code, or null), and unsubscribedGroupIds (the unsubscribe groups the user left).\nResponse 400 — {\"status\": \"error\", \"message\": \"...\", \"code\": 400, \"extra\": {\"errorCode\": \"emailInvalid\"}}, with extra.errorCode one of: emailMissing, emailInvalid, fieldsMissing, fieldKeyUnknown, fieldValueInvalid. Nothing is stored on refusal.\n\nEmail links that open an In-App: see \"Get InApp from email link\"."
+          },
+          "response": [
+            {
+              "name": "Stored",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "value": "{{game}}",
+                    "key": "game"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"user@example.com\",\n    \"fields\": {\n        \"first_name\": \"Alex\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://gate.kinoa.io/pushnotifications/player/{{user_id}}/email",
+                  "protocol": "https",
+                  "host": [
+                    "gate",
+                    "kinoa",
+                    "io"
+                  ],
+                  "path": [
+                    "pushnotifications",
+                    "player",
+                    "{{user_id}}",
+                    "email"
+                  ]
+                },
+                "description": "Stores the user's email address and the values of the game's extra fields keys. Call it whenever the game has an address: at login, when the user adds one, or when it changes.\nThe record is encrypted and lives 30 days from each save, so call it at least once per login to keep it alive.\nBody:\n- email (required): a valid address of at most 254 characters, stored exactly as sent.\n- fields (required, may be {}): keys must be among the game's extra fields keys configured in the dashboard; each value must be a string of at most 255 characters.\nSaving the same address keeps its restrictions; a new address starts with none.\nResponse 200: {\"status\": \"stored\", \"expiresInSeconds\": 2592000, \"restrictions\": {...}}. restrictions shows what blocks mail to the stored address: deliveryFailure, spamComplaint and globalUnsubscribe (reason code, or null), and unsubscribedGroupIds (the unsubscribe groups the user left).\nResponse 400 — {\"status\": \"error\", \"message\": \"...\", \"code\": 400, \"extra\": {\"errorCode\": \"emailInvalid\"}}, with extra.errorCode one of: emailMissing, emailInvalid, fieldsMissing, fieldKeyUnknown, fieldValueInvalid. Nothing is stored on refusal.\n\nEmail links that open an In-App: see \"Get InApp from email link\"."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "value": "application/json",
+                  "key": "Content-Type"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"stored\",\n    \"expiresInSeconds\": 2592000,\n    \"restrictions\": {\n        \"deliveryFailure\": null,\n        \"spamComplaint\": null,\n        \"globalUnsubscribe\": null,\n        \"unsubscribedGroupIds\": []\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete user email",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "value": "{{game}}",
+                "key": "game"
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/pushnotifications/player/{{user_id}}/email",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "pushnotifications",
+                "player",
+                "{{user_id}}",
+                "email"
+              ]
+            },
+            "description": "Deletes the user's stored email record whole: the address, the fields and the restrictions SendGrid reported. Call it when the user asks to remove their email data. No request body and no query parameters.\nResponse 204 whether or not a record existed, so the call is safe to repeat. Response 401 when the game credentials are missing or wrong."
+          },
+          "response": []
+        },
+        {
+          "name": "Get InApp from email link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "game",
+                "value": "{{game}}"
+              }
+            ],
+            "url": {
+              "raw": "https://gate.kinoa.io/gameapi/api/v3/in-app-messages/generate/email?player_id={{user_id}}&id=IN_APP_ID&launch_ts=LAUNCH_TS&hash=IN_APP_HASH&dto_version=2",
+              "protocol": "https",
+              "host": [
+                "gate",
+                "kinoa",
+                "io"
+              ],
+              "path": [
+                "gameapi",
+                "api",
+                "v3",
+                "in-app-messages",
+                "generate",
+                "email"
+              ],
+              "query": [
+                {
+                  "description": "Mandatory. The logged-in user; must be the user the email was sent to, the hash is signed for that user.",
+                  "key": "player_id",
+                  "value": "{{user_id}}"
+                },
+                {
+                  "description": "Mandatory. inAppId from the link's inAppData.",
+                  "key": "id",
+                  "value": "IN_APP_ID"
+                },
+                {
+                  "description": "Mandatory. launchTs from the link's inAppData, passed exactly as received.",
+                  "key": "launch_ts",
+                  "value": "LAUNCH_TS"
+                },
+                {
+                  "description": "Mandatory. inAppHash from the link's inAppData.",
+                  "key": "hash",
+                  "value": "IN_APP_HASH"
+                },
+                {
+                  "description": "Optional, default 1. Version of the returned in-app DTO; use the same version the game uses for the inbox.",
+                  "key": "dto_version",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Returns the In-App an email link opens. Call it when the app is opened from an email link that carries the inAppData query parameter.\n\nWhere the parameters come from: a link placeholder with the click action \"Trigger In-App\" or \"Internal link with In-App\" is built from the game's App Root Link (Email settings in the dashboard), plus the internal link path for \"Internal link with In-App\", with inAppData added as the last query parameter:\nhttps://play.game.com/app/shop?src=mail&inAppData=%7B%22inAppId%22%3A...%7D\ninAppData is URL-encoded JSON, signed per recipient:\n{\"inAppId\":\"<in-app uuid>\",\"launchTs\":1796900000000,\"inAppHash\":\"<sha256>\"}\nRead the query parameter (decoded), parse the JSON and pass inAppId → id, launchTs → launch_ts, inAppHash → hash. Do not change or recompute any of them.\n\nFlow when the app opens from the link:\n1. Open the screen of the link's path, if the game uses internal links.\n2. If the link has inAppData and the user is logged in — this request, then show the returned In-App.\nThere is no click call for email: SendGrid reports clicks itself.\n\nParameters can be sent as query parameters (as here) or as a JSON body with the same keys.\n\nResponse 200 — the generated In-App, the same shape as an inbox message. It is not added to the inbox.\nErrors — body {\"status\": \"error\", \"message\": \"...\", \"code\": <http code>, \"extra\": {\"error_code\": \"...\"}}:\n- 404 in_app_not_found — no such In-App, it is not active, or it is not configured to be triggered by email.\n- 422 id_undefined / launch_ts_undefined / hash_undefined — a parameter is missing.\n- 422 invalid_hash — values do not match what the link carried: another user is logged in, a value was edited, a push hash was sent here, or the In-App's email token changed.\n- 422 not_suitable — the user no longer passes the In-App's conditions (e.g. limits).\n- 422 \"Undefined player_id\" (no extra) — player_id is missing.\n- 403 — invalid game token.\n\nTest sends from the dashboard put no inAppData into the link, so they cannot be used to try this request."
           },
           "response": []
         }
